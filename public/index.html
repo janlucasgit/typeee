@@ -67,6 +67,27 @@
       </div>
     </section>
 
+    <!-- Journal (logged-in only) -->
+    <section id="journal-panel" class="journal-panel hidden">
+      <h2>Your Journal</h2>
+
+      <div class="journal-stats">
+        <div class="stat-card"><span id="j-tests">0</span><label>total tests</label></div>
+        <div class="stat-card"><span id="j-best">0</span><label>best wpm</label></div>
+        <div class="stat-card"><span id="j-trend">—</span><label>wpm trend</label></div>
+        <div class="stat-card"><span id="j-streak">0</span><label>day streak</label></div>
+      </div>
+
+      <h3>WPM over time</h3>
+      <canvas id="journal-wpm-chart" class="journal-chart"></canvas>
+
+      <h3>Accuracy over time</h3>
+      <canvas id="journal-acc-chart" class="journal-chart"></canvas>
+
+      <h3>Personal analysis</h3>
+      <div id="journal-analysis" class="journal-analysis"></div>
+    </section>
+
     <!-- Analysis (logged-in only) -->
     <section id="analysis-panel" class="analysis-panel hidden">
       <h2>Your finger analysis</h2>
