@@ -1,0 +1,32 @@
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import { attachUser } from './middleware/auth.js';
+import authRoutes from './routes/auth.js';
+import testRoutes from './routes/tests.js';
+
+dotenv.config();
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(attachUser);
+
+// Static frontend
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// API
+app.use('/api/auth', authRoutes);
+app.use('/api/tests', testRoutes);
+
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+app.listen(PORT, () => {
+  console.log(`typeee running on http://localhost:${PORT}`);
+});
