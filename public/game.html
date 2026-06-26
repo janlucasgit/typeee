@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>typeee — Dudu's Run</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="logo" style="text-decoration:none;color:inherit">type<span>eee</span></a>
+    <span style="color:var(--text-dim);font-size:0.9rem">Dudu's Run</span>
+    <div></div>
+  </header>
+
+  <main class="game-main">
+    <div class="game-wrapper">
+      <canvas id="game-canvas" width="800" height="320"></canvas>
+      <div class="type-bar">
+        <span class="type-label">type:</span>
+        <span id="word-progress"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/game.js"></script>
+</body>
+</html>
