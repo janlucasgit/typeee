@@ -19,10 +19,18 @@ export const WORDS = [
   'jump','lazy','dog','fox','over','quiet','zebra','keyboard','practice','speed',
 ];
 
-export function generateWords(count = 30) {
+export function generateWords(count = 30, opts = {}) {
+  const puncts = [',', '.', '!', '?', ';', ':'];
   const out = [];
   for (let i = 0; i < count; i++) {
-    out.push(WORDS[Math.floor(Math.random() * WORDS.length)]);
+    let word = WORDS[Math.floor(Math.random() * WORDS.length)];
+    if (opts.numbers && Math.random() < 0.15) {
+      word = String(Math.floor(Math.random() * 100));
+    }
+    if (opts.punct && Math.random() < 0.2) {
+      word += puncts[Math.floor(Math.random() * puncts.length)];
+    }
+    out.push(word);
   }
   return out.join(' ');
 }

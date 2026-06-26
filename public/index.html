@@ -16,13 +16,29 @@
     <!-- Typing test -->
     <section class="test-card">
       <div class="controls">
-        <label>Length:
-          <select id="mode-words">
-            <option value="15">15 words</option>
-            <option value="30" selected>30 words</option>
-            <option value="50">50 words</option>
-          </select>
-        </label>
+        <div class="controls-left">
+          <div class="mode-switcher">
+            <button class="mode-btn active" id="mode-btn-words">words</button>
+            <button class="mode-btn" id="mode-btn-time">time</button>
+          </div>
+          <div id="words-options" class="sub-options">
+            <select id="mode-words">
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+          <div id="time-options" class="sub-options hidden">
+            <select id="mode-time">
+              <option value="15">15s</option>
+              <option value="30" selected>30s</option>
+              <option value="60">60s</option>
+            </select>
+          </div>
+          <label class="opt-label"><input type="checkbox" id="opt-punct"> punct</label>
+          <label class="opt-label"><input type="checkbox" id="opt-nums"> numbers</label>
+        </div>
         <div class="live-stats">
           <span><strong id="stat-wpm">0</strong> wpm</span>
           <span><strong id="stat-acc">100%</strong> acc</span>
@@ -39,12 +55,14 @@
 
       <div id="result-panel" class="result-panel hidden">
         <h2>Result</h2>
+        <p id="res-pb" class="pb-note hidden"></p>
         <div class="result-grid">
           <div><span class="big" id="res-wpm">0</span><label>net wpm</label></div>
           <div><span class="big" id="res-raw">0</span><label>raw wpm</label></div>
           <div><span class="big" id="res-acc">0%</span><label>accuracy</label></div>
           <div><span class="big" id="res-chars">0</span><label>characters</label></div>
         </div>
+        <canvas id="wpm-chart" class="wpm-chart hidden"></canvas>
         <p id="save-note" class="save-note"></p>
       </div>
     </section>
