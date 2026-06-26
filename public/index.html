@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>typeee — typing speed & finger analysis</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">type<span>eee</span></div>
+    <div id="auth-area" class="auth-area"></div>
+  </header>
+
+  <main>
+    <!-- Typing test -->
+    <section class="test-card">
+      <div class="controls">
+        <label>Length:
+          <select id="mode-words">
+            <option value="15">15 words</option>
+            <option value="30" selected>30 words</option>
+            <option value="50">50 words</option>
+          </select>
+        </label>
+        <div class="live-stats">
+          <span><strong id="stat-wpm">0</strong> wpm</span>
+          <span><strong id="stat-acc">100%</strong> acc</span>
+          <span><strong id="stat-time">0.0s</strong></span>
+        </div>
+      </div>
+
+      <div id="text-display" class="text-display" tabindex="0"></div>
+      <input id="hidden-input" class="hidden-input" autocomplete="off"
+             autocorrect="off" autocapitalize="off" spellcheck="false">
+
+      <button id="restart-btn" class="btn">↻ Restart</button>
+
+      <div id="result-panel" class="result-panel hidden">
+        <h2>Result</h2>
+        <div class="result-grid">
+          <div><span class="big" id="res-wpm">0</span><label>net wpm</label></div>
+          <div><span class="big" id="res-raw">0</span><label>raw wpm</label></div>
+          <div><span class="big" id="res-acc">0%</span><label>accuracy</label></div>
+          <div><span class="big" id="res-chars">0</span><label>characters</label></div>
+        </div>
+        <p id="save-note" class="save-note"></p>
+      </div>
+    </section>
+
+    <!-- Analysis (logged-in only) -->
+    <section id="analysis-panel" class="analysis-panel hidden">
+      <h2>Your finger analysis</h2>
+      <p id="summary-line" class="summary-line"></p>
+
+      <h3>Keyboard heatmap <small>(green = accurate, red = error-prone)</small></h3>
+      <div id="heatmap" class="heatmap"></div>
+
+      <h3>Per-finger breakdown</h3>
+      <table id="finger-table" class="finger-table">
+        <thead>
+          <tr><th>Finger</th><th>Presses</th><th>Error rate</th><th>Avg speed</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>How to improve</h3>
+      <ul id="tips-list" class="tips-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">typeee · built for practice</footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
