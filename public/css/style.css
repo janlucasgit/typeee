@@ -191,6 +191,7 @@ main {
 /* Auth */
 .auth-area { display: flex; gap: 0.5rem; align-items: center; }
 .user-badge { color: var(--accent); font-weight: 600; }
+.user-badge.unverified { color: #e0af68; }
 .auth-form { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 .auth-form input {
   background: var(--surface-2);

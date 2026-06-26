@@ -279,9 +279,16 @@ document.addEventListener('keyup', (e) => {
 // ---------- Auth UI ----------
 function renderAuth() {
   if (currentUser) {
+    const badge = currentUser.verified
+      ? `<span class="user-badge">@${currentUser.username}</span>`
+      : `<span class="user-badge unverified">@${currentUser.username} ⚠ unverified</span>`;
     els.authArea.innerHTML = `
-      <span class="user-badge">@${currentUser.username}</span>
+      ${badge}
+      ${!currentUser.verified ? '<button id="verify-btn" class="btn-small">Verify email</button>' : ''}
       <button id="logout-btn" class="btn-small">Logout</button>`;
+    if (!currentUser.verified) {
+      $('#verify-btn').addEventListener('click', () => openVerifyForm());
+    }
     $('#logout-btn').addEventListener('click', async () => {
       await api.logout();
       currentUser = null;
@@ -296,6 +303,36 @@ function renderAuth() {
     $('#show-login').addEventListener('click', () => openAuthForm('login'));
     $('#show-register').addEventListener('click', () => openAuthForm('register'));
   }
+}
+
+function openVerifyForm() {
+  els.authArea.innerHTML = `
+    <form id="verify-form" class="auth-form">
+      <input name="code" placeholder="6-digit code" maxlength="6" required style="width:110px;letter-spacing:4px;text-align:center">
+      <button class="btn-small" type="submit">Verify</button>
+      <button type="button" id="resend-btn" class="btn-small">Resend</button>
+      <span id="verify-err" class="auth-err"></span>
+    </form>`;
+  $('#verify-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = new FormData(e.target).get('code');
+    try {
+      await api.verify(code);
+      currentUser = { ...currentUser, verified: true };
+      renderAuth();
+    } catch (err) {
+      $('#verify-err').textContent = err.message;
+    }
+  });
+  $('#resend-btn').addEventListener('click', async () => {
+    try {
+      await api.resendVerification();
+      $('#verify-err').style.color = 'var(--correct)';
+      $('#verify-err').textContent = 'New code sent!';
+    } catch (err) {
+      $('#verify-err').textContent = err.message;
+    }
+  });
 }
 
 function openAuthForm(mode) {
@@ -313,20 +350,23 @@ function openAuthForm(mode) {
     const fd = new FormData(e.target);
     try {
       if (isReg) {
-        currentUser = await api.register({
+        const result = await api.register({
           username: fd.get('username'),
           email: fd.get('id'),
           password: fd.get('password'),
         });
+        currentUser = { ...result, verified: false };
+        renderAuth();
+        if (result.needsVerification) openVerifyForm();
       } else {
         currentUser = await api.login({
           emailOrUsername: fd.get('id'),
           password: fd.get('password'),
         });
+        renderAuth();
+        loadAnalysis();
+        loadJournal();
       }
-      renderAuth();
-      loadAnalysis();
-      loadJournal();
     } catch (err) {
       $('#auth-err').textContent = err.message;
     }

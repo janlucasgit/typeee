@@ -12,6 +12,12 @@ async function init() {
   );
   try {
     await pool.query(schema);
+    // migrate existing databases to add verification columns
+    await pool.query(`
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS verified            BOOLEAN NOT NULL DEFAULT FALSE;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_code         VARCHAR(6);
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_code_expires TIMESTAMPTZ;
+    `);
     console.log('✓ Database schema applied successfully.');
   } catch (err) {
     console.error('✗ Failed to apply schema:', err.message);

@@ -1,11 +1,14 @@
 -- typeee database schema
 
 CREATE TABLE IF NOT EXISTS users (
-  id            SERIAL PRIMARY KEY,
-  username      VARCHAR(40) UNIQUE NOT NULL,
-  email         VARCHAR(255) UNIQUE NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  id                   SERIAL PRIMARY KEY,
+  username             VARCHAR(40) UNIQUE NOT NULL,
+  email                VARCHAR(255) UNIQUE NOT NULL,
+  password_hash        VARCHAR(255) NOT NULL,
+  verified             BOOLEAN NOT NULL DEFAULT FALSE,
+  verify_code          VARCHAR(6),
+  verify_code_expires  TIMESTAMPTZ,
+  created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- One row per completed typing test
