@@ -14,6 +14,7 @@ const els = {
   restart: $('#restart-btn'),
   modeWords: $('#mode-words'),
   result: $('#result-panel'),
+  capsWarning: $('#caps-warning'),
   resWpm: $('#res-wpm'),
   resRaw: $('#res-raw'),
   resAcc: $('#res-acc'),
@@ -120,6 +121,17 @@ els.modeWords.addEventListener('change', (e) => {
   newTest();
 });
 els.textDisplay.addEventListener('click', () => els.hiddenInput.focus());
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    newTest();
+  }
+  els.capsWarning.classList.toggle('hidden', !e.getModifierState('CapsLock'));
+});
+document.addEventListener('keyup', (e) => {
+  els.capsWarning.classList.toggle('hidden', !e.getModifierState('CapsLock'));
+});
 
 // ---------- Auth UI ----------
 function renderAuth() {
